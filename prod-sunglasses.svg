@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg12" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef3c7"/>
+      <stop offset="100%" stop-color="#fde68a"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="url(#bg12)"/>
+  <ellipse cx="200" cy="296" rx="135" ry="16" fill="#78350f" fill-opacity="0.15"/>
+  <!-- Temples -->
+  <path d="M58 178 L112 130 L132 134" fill="none" stroke="#451a03" stroke-width="10" stroke-linecap="round"/>
+  <path d="M342 178 L288 130 L268 134" fill="none" stroke="#451a03" stroke-width="10" stroke-linecap="round"/>
+  <!-- Frames -->
+  <rect x="52" y="165" width="130" height="92" rx="28" fill="#78350f" stroke="#d97706" stroke-width="3"/>
+  <rect x="218" y="165" width="130" height="92" rx="28" fill="#78350f" stroke="#d97706" stroke-width="3"/>
+  <!-- Bridge -->
+  <path d="M180 185 Q200 172 220 185" fill="none" stroke="#d97706" stroke-width="8" stroke-linecap="round"/>
+  <!-- Lenses -->
+  <rect x="64" y="176" width="106" height="70" rx="20" fill="url(#lens)"/>
+  <rect x="230" y="176" width="106" height="70" rx="20" fill="url(#lens)"/>
+  <!-- Specular highlights -->
+  <line x1="78" y1="226" x2="112" y2="188" stroke="#ffffff" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+  <line x1="244" y1="226" x2="278" y2="188" stroke="#ffffff" stroke-opacity="0.28" stroke-width="8" stroke-linecap="round"/>
+</svg>

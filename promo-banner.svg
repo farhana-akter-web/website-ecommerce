@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">
+  <defs>
+    <linearGradient id="pbg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#292524"/>
+      <stop offset="100%" stop-color="#0c0a09"/>
+    </linearGradient>
+    <radialGradient id="pglow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0c0a09" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="400" rx="24" fill="url(#pbg)"/>
+  <rect width="600" height="400" rx="24" fill="url(#pglow)"/>
+  <!-- Desk Mat -->
+  <rect x="85" y="230" width="430" height="110" rx="16" fill="#1c1917" stroke="#44403c" stroke-width="2"/>
+  <!-- Mechanical Keyboard -->
+  <rect x="120" y="248" width="240" height="74" rx="10" fill="#e7e5e4" stroke="#a8a29e" stroke-width="2"/>
+  <g fill="#292524">
+    <rect x="132" y="258" width="16" height="14" rx="3"/>
+    <rect x="152" y="258" width="16" height="14" rx="3"/>
+    <rect x="172" y="258" width="16" height="14" rx="3"/>
+    <rect x="192" y="258" width="16" height="14" rx="3"/>
+    <rect x="212" y="258" width="16" height="14" rx="3"/>
+    <rect x="232" y="258" width="16" height="14" rx="3"/>
+    <rect x="252" y="258" width="16" height="14" rx="3"/>
+    <rect x="272" y="258" width="16" height="14" rx="3"/>
+    <rect x="292" y="258" width="16" height="14" rx="3"/>
+    <rect x="312" y="258" width="34" height="14" rx="3" fill="#d97706"/>
+    <rect x="132" y="276" width="22" height="14" rx="3"/>
+    <rect x="158" y="276" width="16" height="14" rx="3"/>
+    <rect x="178" y="276" width="16" height="14" rx="3"/>
+    <rect x="198" y="276" width="16" height="14" rx="3"/>
+    <rect x="218" y="276" width="16" height="14" rx="3"/>
+    <rect x="238" y="276" width="16" height="14" rx="3"/>
+    <rect x="258" y="276" width="16" height="14" rx="3"/>
+    <rect x="278" y="276" width="16" height="14" rx="3"/>
+    <rect x="298" y="276" width="16" height="14" rx="3"/>
+    <rect x="318" y="276" width="28" height="14" rx="3"/>
+    <rect x="132" y="294" width="28" height="14" rx="3"/>
+    <rect x="164" y="294" width="106" height="14" rx="3" fill="#57534e"/>
+    <rect x="274" y="294" width="22" height="14" rx="3"/>
+    <rect x="300" y="294" width="46" height="14" rx="3" fill="#d97706"/>
+  </g>
+  <!-- Wireless Mouse -->
+  <rect x="405" y="256" width="48" height="66" rx="24" fill="#d6d3d1" stroke="#78716c" stroke-width="2"/>
+  <rect x="426" y="266" width="6" height="14" rx="3" fill="#d97706"/>
+  <!-- Architectural Lamp -->
+  <path d="M440 228 L440 120 L315 80" fill="none" stroke="#a8a29e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="440" cy="228" rx="36" ry="8" fill="#57534e"/>
+  <rect x="260" y="68" width="90" height="16" rx="8" fill="#f59e0b"/>
+  <polygon points="265,84 345,84 395,220 215,220" fill="#fbbf24" fill-opacity="0.12"/>
+</svg>

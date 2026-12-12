@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fafaf9"/>
+      <stop offset="100%" stop-color="#e7e5e4"/>
+    </linearGradient>
+    <linearGradient id="body2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#44403c"/>
+      <stop offset="50%" stop-color="#292524"/>
+      <stop offset="100%" stop-color="#1c1917"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="url(#bg2)"/>
+  <ellipse cx="200" cy="342" rx="95" ry="15" fill="#1c1917" fill-opacity="0.14"/>
+  <rect x="115" y="75" width="170" height="255" rx="34" fill="url(#body2)"/>
+  <rect x="128" y="88" width="144" height="229" rx="26" fill="#1c1917" stroke="#57534e" stroke-width="2"/>
+  <!-- Top control ring -->
+  <ellipse cx="200" cy="78" rx="54" ry="10" fill="#d97706"/>
+  <!-- Tweeter & Woofer -->
+  <circle cx="200" cy="145" r="24" fill="#292524" stroke="#78716c" stroke-width="2"/>
+  <circle cx="200" cy="145" r="9" fill="#d97706"/>
+  <circle cx="200" cy="242" r="48" fill="#292524" stroke="#d97706" stroke-width="3"/>
+  <circle cx="200" cy="242" r="32" fill="#0c0a09"/>
+  <circle cx="200" cy="242" r="14" fill="#44403c"/>
+</svg>

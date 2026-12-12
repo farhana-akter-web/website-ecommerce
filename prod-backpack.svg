@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg6" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5f5f4"/>
+      <stop offset="100%" stop-color="#d6d3d1"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="url(#bg6)"/>
+  <ellipse cx="200" cy="346" rx="95" ry="14" fill="#1c1917" fill-opacity="0.16"/>
+  <!-- Top handle -->
+  <path d="M170 86 C170 54, 230 54, 230 86" fill="none" stroke="#292524" stroke-width="14" stroke-linecap="round"/>
+  <!-- Main pack -->
+  <rect x="108" y="82" width="184" height="252" rx="44" fill="#1e293b"/>
+  <!-- Front pocket -->
+  <rect x="122" y="175" width="156" height="142" rx="28" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <!-- Horizontal zip & leather badge -->
+  <line x1="138" y1="202" x2="262" y2="202" stroke="#64748b" stroke-width="4" stroke-linecap="round"/>
+  <rect x="235" y="197" width="14" height="10" rx="3" fill="#d97706"/>
+  <rect x="180" y="128" width="40" height="24" rx="6" fill="#d97706"/>
+  <circle cx="200" cy="140" r="4" fill="#0f172a"/>
+</svg>

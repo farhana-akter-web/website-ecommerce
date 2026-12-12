@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg7" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef2f2"/>
+      <stop offset="100%" stop-color="#fed7aa"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="url(#bg7)"/>
+  <ellipse cx="200" cy="336" rx="115" ry="15" fill="#431407" fill-opacity="0.14"/>
+  <!-- Power base -->
+  <rect x="115" y="302" width="170" height="26" rx="10" fill="#1c1917"/>
+  <circle cx="242" cy="315" r="7" fill="#d97706"/>
+  <!-- Gooseneck spout -->
+  <path d="M135 280 C95 270, 95 190, 82 145 C78 130, 68 125, 62 125" fill="none" stroke="#1c1917" stroke-width="14" stroke-linecap="round"/>
+  <!-- Handle -->
+  <path d="M262 162 C315 162, 322 268, 262 276" fill="none" stroke="#78350f" stroke-width="16" stroke-linecap="round"/>
+  <!-- Kettle body -->
+  <path d="M135 140 L265 140 L278 296 L122 296 Z" fill="#1c1917"/>
+  <!-- Lid & wooden knob -->
+  <rect x="135" y="128" width="130" height="14" rx="5" fill="#44403c"/>
+  <rect x="184" y="108" width="32" height="20" rx="6" fill="#b45309"/>
+</svg>

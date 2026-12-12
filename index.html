@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AURELIA — Curated modern essentials for audio, workspace, home living, and everyday carry. Free express shipping over $150.">
+  <title>AURELIA | Modern Lifestyle, Audio &amp; Workspace Essentials</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" crossorigin="anonymous">
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Announcement Bar -->
+  <div class="announcement-bar py-2 text-center small fw-medium" id="announcementBar">
+    <div class="container d-flex align-items-center justify-content-center gap-2 position-relative">
+      <span>
+        <i class="bi bi-sparkles text-warning me-1"></i>
+        Complimentary Express Shipping on orders over <strong>$150</strong> &bull;
+        Use code <button type="button" class="btn btn-link btn-sm p-0 fw-bold text-warning text-decoration-underline copy-code-btn" data-code="WELCOME15">WELCOME15</button> for 15% off
+      </span>
+      <button type="button" class="btn-close btn-close-white btn-close-sm position-absolute end-0" id="dismissAnnouncement" aria-label="Close announcement"></button>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky-top site-header" id="siteHeader">
+    <nav class="navbar navbar-expand-lg py-3" aria-label="Primary Navigation">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand d-flex align-items-center gap-2 fw-bold tracking-tight" href="#top">
+          <span class="brand-mark d-inline-flex align-items-center justify-content-center">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 2L21 19H16.5L12 10.2L7.5 19H3L12 2Z" fill="currentColor"/>
+              <circle cx="12" cy="17.5" r="2.2" fill="#d97706"/>
+            </svg>
+          </span>
+          <span class="brand-text">AURELIA</span>
+        </a>
+
+        <!-- Mobile Right Actions + Toggler -->
+        <div class="d-flex align-items-center gap-2 order-lg-3">
+          <!-- Theme Toggle -->
+          <button type="button" class="btn btn-icon" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle theme">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+          </button>
+
+          <!-- Orders History -->
+          <button type="button" class="btn btn-icon d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#ordersModal" aria-label="Order history" title="Order History">
+            <i class="bi bi-receipt"></i>
+          </button>
+
+          <!-- Wishlist Trigger -->
+          <button type="button" class="btn btn-icon position-relative" data-bs-toggle="offcanvas" data-bs-target="#wishlistOffcanvas" aria-label="Open wishlist" title="Wishlist">
+            <i class="bi bi-heart"></i>
+            <span class="badge rounded-pill badge-counter d-none" id="wishlistBadge">0</span>
+          </button>
+
+          <!-- Cart Trigger -->
+          <button type="button" class="btn btn-dark-accent position-relative d-inline-flex align-items-center gap-2 px-3 py-2 rounded-pill" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-label="Open shopping cart">
+            <i class="bi bi-bag"></i>
+            <span class="d-none d-md-inline fw-semibold">Bag</span>
+            <span class="badge rounded-pill bg-warning text-dark fw-bold" id="cartBadge">0</span>
+          </button>
+
+          <button class="navbar-toggler border-0 shadow-none ms-1" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <!-- Collapsible Nav & Search -->
+        <div class="collapse navbar-collapse order-lg-2 mt-3 mt-lg-0" id="mainNav">
+          <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-2 fw-medium">
+            <li class="nav-item"><a class="nav-link" href="#catalog">Shop All</a></li>
+            <li class="nav-item"><a class="nav-link" href="#categories">Collections</a></li>
+            <li class="nav-item"><a class="nav-link" href="#deals">Deals</a></li>
+            <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+            <li class="nav-item d-sm-none"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#ordersModal">Order History</a></li>
+          </ul>
+
+          <!-- Live Search Input -->
+          <div class="search-wrapper position-relative me-lg-3 my-2 my-lg-0">
+            <div class="input-group input-group-sm search-box">
+              <span class="input-group-text bg-transparent border-0 ps-3"><i class="bi bi-search text-muted"></i></span>
+              <input type="search" class="form-control bg-transparent border-0 shadow-none" id="navSearchInput" placeholder="Search headphones, lamp, watch..." aria-label="Search products" autocomplete="off">
+              <button class="btn btn-link text-muted d-none pe-2" type="button" id="clearSearchBtn" aria-label="Clear search">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+            <!-- Instant Search Results Dropdown -->
+            <div class="search-dropdown shadow-lg rounded-4 d-none" id="searchDropdown" role="listbox"></div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-section py-5 py-lg-6">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-6">
+            <span class="eyebrow-pill mb-3 d-inline-flex align-items-center gap-2">
+              <span class="pulse-dot"></span>
+              New Season Collection 2026
+            </span>
+            <h1 class="display-4 fw-bold hero-title mb-3">
+              Design-forward tools for <span class="font-serif fst-italic text-accent">focused</span> living.
+            </h1>
+            <p class="lead text-secondary mb-4 pe-lg-4">
+              Thoughtfully engineered audio, ergonomic workspace instruments, and tactile home objects built from anodized aluminum, acoustic textiles, and lasting materials.
+            </p>
+            <div class="d-flex flex-wrap gap-3 mb-5">
+              <a href="#catalog" class="btn btn-primary-custom btn-lg rounded-pill px-4 fw-semibold">
+                Shop Collection <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+              <a href="#deals" class="btn btn-outline-custom btn-lg rounded-pill px-4 fw-semibold">
+                View Weekly Offer
+              </a>
+            </div>
+            <!-- Social Proof Row -->
+            <div class="row g-4 pt-2 border-top hero-metrics">
+              <div class="col-4">
+                <div class="fw-bold fs-4">4.9<span class="text-warning fs-5">★</span></div>
+                <div class="small text-secondary">12,400+ verified reviews</div>
+              </div>
+              <div class="col-4">
+                <div class="fw-bold fs-4">2-Year</div>
+                <div class="small text-secondary">Studio hardware warranty</div>
+              </div>
+              <div class="col-4">
+                <div class="fw-bold fs-4">30-Day</div>
+                <div class="small text-secondary">Risk-free home trial</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-visual-card position-relative">
+              <img src="assets/images/hero-showcase.svg" alt="Aurelia Studio Headphones, Titanium Smart Watch, and Acoustic Speaker Showcase" class="img-fluid rounded-5 shadow-lg w-100">
+              <!-- Interactive Spotlight Floating Card -->
+              <div class="hero-floating-card p-3 rounded-4 shadow-lg d-flex align-items-center gap-3">
+                <img src="assets/images/prod-headphones.svg" alt="Aurelia Studio ANC Headphones" width="56" height="56" class="rounded-3 object-fit-cover">
+                <div class="flex-grow-1">
+                  <div class="small text-accent fw-bold text-uppercase">Flagship Drop</div>
+                  <div class="fw-bold small">Aurelia Studio ANC</div>
+                  <div class="small text-secondary">$249.00</div>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary-custom rounded-pill px-3 quick-view-trigger" data-product-id="1">
+                  View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trust Strip -->
+    <section class="py-4 border-top border-bottom trust-strip">
+      <div class="container">
+        <div class="row g-3 text-center text-md-start">
+          <div class="col-6 col-lg-3 d-flex align-items-center justify-content-center justify-content-lg-start gap-3">
+            <div class="trust-icon"><i class="bi bi-truck"></i></div>
+            <div>
+              <div class="fw-semibold small">Free Express Shipping</div>
+              <div class="text-secondary x-small">On all orders over $150</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 d-flex align-items-center justify-content-center justify-content-lg-start gap-3">
+            <div class="trust-icon"><i class="bi bi-shield-check"></i></div>
+            <div>
+              <div class="fw-semibold small">2-Year Warranty</div>
+              <div class="text-secondary x-small">Full coverage &amp; care</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 d-flex align-items-center justify-content-center justify-content-lg-start gap-3">
+            <div class="trust-icon"><i class="bi bi-arrow-repeat"></i></div>
+            <div>
+              <div class="fw-semibold small">30-Day Returns</div>
+              <div class="text-secondary x-small">Hassle-free exchanges</div>
+            </div>
+          </div>
+          <div class="col-6 col-lg-3 d-flex align-items-center justify-content-center justify-content-lg-start gap-3">
+            <div class="trust-icon"><i class="bi bi-globe2"></i></div>
+            <div>
+              <div class="fw-semibold small">Climate Neutral</div>
+              <div class="text-secondary x-small">100% recycled packaging</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="py-5" id="categories">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-end mb-4 gap-2">
+          <div>
+            <span class="text-accent fw-bold small text-uppercase tracking-wide">Curated Departments</span>
+            <h2 class="fw-bold mb-0 mt-1">Explore by Collection</h2>
+          </div>
+          <p class="text-secondary mb-0 small">Select a category to filter our catalog instantly.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-6 col-lg-3">
+            <button type="button" class="category-card w-100 text-start p-4 rounded-4 border-0" data-category-jump="Audio & Tech">
+              <div class="category-icon mb-3"><i class="bi bi-headphones"></i></div>
+              <h3 class="h6 fw-bold mb-1">Audio &amp; Tech</h3>
+              <p class="small text-secondary mb-2">ANC headphones, speakers &amp; watches</p>
+              <span class="small fw-semibold text-accent">3 Products <i class="bi bi-arrow-right ms-1"></i></span>
+            </button>
+          </div>
+          <div class="col-6 col-lg-3">
+            <button type="button" class="category-card w-100 text-start p-4 rounded-4 border-0" data-category-jump="Workspace">
+              <div class="category-icon mb-3"><i class="bi bi-laptop"></i></div>
+              <h3 class="h6 fw-bold mb-1">Workspace</h3>
+              <p class="small text-secondary mb-2">Keyboards, seating, mice &amp; risers</p>
+              <span class="small fw-semibold text-accent">4 Products <i class="bi bi-arrow-right ms-1"></i></span>
+            </button>
+          </div>
+          <div class="col-6 col-lg-3">
+            <button type="button" class="category-card w-100 text-start p-4 rounded-4 border-0" data-category-jump="Home & Living">
+              <div class="category-icon mb-3"><i class="bi bi-lamp"></i></div>
+              <h3 class="h6 fw-bold mb-1">Home &amp; Living</h3>
+              <p class="small text-secondary mb-2">Lighting, pour-over kettles &amp; vessels</p>
+              <span class="small fw-semibold text-accent">3 Products <i class="bi bi-arrow-right ms-1"></i></span>
+            </button>
+          </div>
+          <div class="col-6 col-lg-3">
+            <button type="button" class="category-card w-100 text-start p-4 rounded-4 border-0" data-category-jump="Carry & Wear">
+              <div class="category-icon mb-3"><i class="bi bi-backpack"></i></div>
+              <h3 class="h6 fw-bold mb-1">Carry &amp; Wear</h3>
+              <p class="small text-secondary mb-2">Weatherproof packs &amp; eyewear</p>
+              <span class="small fw-semibold text-accent">2 Products <i class="bi bi-arrow-right ms-1"></i></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section class="py-5 catalog-section" id="catalog">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-4 gap-3">
+          <div>
+            <span class="text-accent fw-bold small text-uppercase tracking-wide">Signature Catalog</span>
+            <h2 class="fw-bold mb-1 mt-1">Featured Essentials</h2>
+            <p class="text-secondary mb-0 small" id="catalogResultCount">Showing 12 of 12 products</p>
+          </div>
+
+          <!-- Filter & Sort Toolbar -->
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <!-- Category Pills -->
+            <div class="d-flex flex-wrap gap-2" id="categoryFilterPills" role="group" aria-label="Filter products by category">
+              <button type="button" class="btn btn-filter active" data-category="all">All</button>
+              <button type="button" class="btn btn-filter" data-category="Audio & Tech">Audio &amp; Tech</button>
+              <button type="button" class="btn btn-filter" data-category="Workspace">Workspace</button>
+              <button type="button" class="btn btn-filter" data-category="Home & Living">Home &amp; Living</button>
+              <button type="button" class="btn btn-filter" data-category="Carry & Wear">Carry &amp; Wear</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secondary Controls Bar: Price Range, Rating Filter & Sort -->
+        <div class="filter-bar p-3 rounded-4 mb-4">
+          <div class="row g-3 align-items-center">
+            <div class="col-md-5 col-lg-4">
+              <label for="priceRangeInput" class="form-label small fw-semibold mb-1 d-flex justify-content-between">
+                <span>Max Price</span>
+                <span class="text-accent fw-bold" id="priceRangeValue">$500</span>
+              </label>
+              <input type="range" class="form-range" id="priceRangeInput" min="40" max="500" step="10" value="500">
+            </div>
+
+            <div class="col-6 col-md-3 col-lg-3">
+              <label for="ratingFilterSelect" class="form-label small fw-semibold mb-1">Minimum Rating</label>
+              <select class="form-select form-select-sm rounded-3" id="ratingFilterSelect">
+                <option value="0">All Ratings</option>
+                <option value="4.5">4.5★ &amp; up</option>
+                <option value="4.8">4.8★ &amp; up</option>
+              </select>
+            </div>
+
+            <div class="col-6 col-md-4 col-lg-3">
+              <label for="sortSelect" class="form-label small fw-semibold mb-1">Sort By</label>
+              <select class="form-select form-select-sm rounded-3" id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating-desc">Highest Rated</option>
+                <option value="newest">Newest Arrivals</option>
+              </select>
+            </div>
+
+            <div class="col-12 col-lg-2 d-flex align-items-end justify-content-lg-end">
+              <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill w-100 w-lg-auto px-3" id="resetFiltersBtn">
+                <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4" id="productGrid"></div>
+
+        <!-- Empty State -->
+        <div class="text-center py-5 d-none" id="emptyCatalogState">
+          <div class="empty-state-icon mx-auto mb-3"><i class="bi bi-search"></i></div>
+          <h3 class="h5 fw-bold">No matching products found</h3>
+          <p class="text-secondary small mb-3">Try widening your price limit, clearing your search query, or switching categories.</p>
+          <button type="button" class="btn btn-primary-custom rounded-pill px-4" id="emptyResetBtn">Show All Products</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deal of the Day / Bundle Offer -->
+    <section class="py-5" id="deals">
+      <div class="container">
+        <div class="deal-banner rounded-5 p-4 p-lg-5 overflow-hidden position-relative">
+          <div class="row align-items-center g-4">
+            <div class="col-lg-6 text-white">
+              <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3 fw-bold">
+                <i class="bi bi-lightning-charge-fill me-1"></i> Limited Studio Offer
+              </span>
+              <h2 class="display-6 fw-bold mb-3">The Minimalist Desk Setup — Save 20%</h2>
+              <p class="text-white-50 mb-4">
+                Pair the Tactile 75% Keyboard, Sculpted Precision Mouse, and Architectural LED Lamp. Apply code
+                <strong class="text-warning">AURELIA20</strong> at checkout for 20% off any order.
+              </p>
+
+              <!-- Countdown Timer -->
+              <div class="d-flex gap-2 gap-sm-3 mb-4" aria-label="Deal countdown timer">
+                <div class="countdown-box">
+                  <span class="countdown-value" id="cdDays">02</span>
+                  <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-box">
+                  <span class="countdown-value" id="cdHours">14</span>
+                  <span class="countdown-label">Hours</span>
+                </div>
+                <div class="countdown-box">
+                  <span class="countdown-value" id="cdMins">36</span>
+                  <span class="countdown-label">Mins</span>
+                </div>
+                <div class="countdown-box">
+                  <span class="countdown-value" id="cdSecs">00</span>
+                  <span class="countdown-label">Secs</span>
+                </div>
+              </div>
+
+              <div class="d-flex flex-wrap gap-3">
+                <button type="button" class="btn btn-warning text-dark fw-bold rounded-pill px-4 py-2" id="addBundleBtn">
+                  <i class="bi bi-bag-plus me-2"></i>Add Desk Trio ($407)
+                </button>
+                <button type="button" class="btn btn-outline-light rounded-pill px-4 py-2 copy-code-btn" data-code="AURELIA20">
+                  <i class="bi bi-ticket-perforated me-2"></i>Copy Code: AURELIA20
+                </button>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <img src="assets/images/promo-banner.svg" alt="Minimalist Desk Bundle including keyboard, mouse, and architectural lamp" class="img-fluid rounded-4 shadow-lg w-100">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Testimonials -->
+    <section class="py-5" id="reviews">
+      <div class="container">
+        <div class="text-center max-w-2xl mx-auto mb-5">
+          <span class="text-accent fw-bold small text-uppercase tracking-wide">Community Stories</span>
+          <h2 class="fw-bold mt-1">Trusted by creators &amp; everyday minimalists</h2>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="testimonial-card p-4 rounded-4 h-100">
+              <div class="text-warning mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-4 small text-secondary">
+                "The Aurelia Studio ANC headphones completely transformed my flights and deep-work sessions. The clamping force is effortless and battery easily lasts a full week."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <div class="avatar-circle">EL</div>
+                <div>
+                  <div class="fw-bold small">Elena Lindqvist</div>
+                  <div class="x-small text-secondary">Product Designer &bull; Stockholm</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card p-4 rounded-4 h-100">
+              <div class="text-warning mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-4 small text-secondary">
+                "Fastest delivery and thoughtful packaging. The 75% tactile keyboard feels like a custom $400 build right out of the box—clean sound profile and rock-solid chassis."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <div class="avatar-circle">MC</div>
+                <div>
+                  <div class="fw-bold small">Marcus Chen</div>
+                  <div class="x-small text-secondary">Staff Engineer &bull; San Francisco</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="testimonial-card p-4 rounded-4 h-100">
+              <div class="text-warning mb-2">
+                <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+              </div>
+              <p class="mb-4 small text-secondary">
+                "The architectural desk lamp and pour-over kettle elevated my morning ritual. Warm dimming without any flicker makes late-night sketching genuinely relaxing."
+              </p>
+              <div class="d-flex align-items-center gap-3 mt-auto">
+                <div class="avatar-circle">SR</div>
+                <div>
+                  <div class="fw-bold small">Sofia Reyes</div>
+                  <div class="x-small text-secondary">Creative Director &bull; Austin</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-5">
+      <div class="container">
+        <div class="newsletter-card p-4 p-lg-5 rounded-5 text-center">
+          <span class="text-accent fw-bold small text-uppercase tracking-wide">Private Dispatch</span>
+          <h2 class="fw-bold mt-1 mb-2">Get 15% off your first studio order</h2>
+          <p class="text-secondary small mb-4 mx-auto" style="max-width: 520px;">
+            Join 48,000+ subscribers for early access to limited hardware drops, design notes, and seasonal offers. No spam, ever.
+          </p>
+          <form class="row g-2 justify-content-center mx-auto needs-validation" id="newsletterForm" style="max-width: 480px;" novalidate>
+            <div class="col-sm-8">
+              <input type="email" class="form-control form-control-lg rounded-pill px-4" id="newsletterEmail" placeholder="you@domain.com" required aria-label="Email address">
+              <div class="invalid-feedback text-start ps-3">Please enter a valid email address.</div>
+            </div>
+            <div class="col-sm-4 d-grid">
+              <button type="submit" class="btn btn-primary-custom btn-lg rounded-pill fw-semibold">Subscribe</button>
+            </div>
+          </form>
+          <div class="mt-3 small text-success fw-semibold d-none" id="newsletterSuccess">
+            <i class="bi bi-check-circle-fill me-1"></i> Welcome aboard! Use code <strong>WELCOME15</strong> at checkout for 15% off.
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer pt-5 pb-4 border-top">
+    <div class="container">
+      <div class="row g-4 pb-4">
+        <div class="col-lg-4 pe-lg-5">
+          <a class="navbar-brand d-flex align-items-center gap-2 fw-bold mb-3" href="#top">
+            <span class="brand-mark d-inline-flex align-items-center justify-content-center">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2L21 19H16.5L12 10.2L7.5 19H3L12 2Z" fill="currentColor"/>
+                <circle cx="12" cy="17.5" r="2.2" fill="#d97706"/>
+              </svg>
+            </span>
+            <span class="brand-text">AURELIA</span>
+          </a>
+          <p class="small text-secondary mb-3">
+            Modern hardware, ergonomic workspace gear, and architectural home objects engineered to endure daily life.
+          </p>
+          <div class="d-flex gap-2">
+            <a href="#top" class="btn btn-icon btn-sm" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#top" class="btn btn-icon btn-sm" aria-label="Twitter"><i class="bi bi-twitter-x"></i></a>
+            <a href="#top" class="btn btn-icon btn-sm" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold mb-3">Shop</h3>
+          <ul class="list-unstyled small d-grid gap-2 footer-links">
+            <li><a href="#catalog" data-footer-cat="Audio & Tech">Audio &amp; Tech</a></li>
+            <li><a href="#catalog" data-footer-cat="Workspace">Workspace</a></li>
+            <li><a href="#catalog" data-footer-cat="Home & Living">Home &amp; Living</a></li>
+            <li><a href="#catalog" data-footer-cat="Carry & Wear">Carry &amp; Wear</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4 col-lg-3">
+          <h3 class="h6 fw-bold mb-3">Customer Care</h3>
+          <ul class="list-unstyled small d-grid gap-2 footer-links">
+            <li><a href="#" data-bs-toggle="modal" data-bs-target="#ordersModal">Order Tracking &amp; History</a></li>
+            <li><a href="#deals">Weekly Studio Offers</a></li>
+            <li><a href="#reviews">Verified Customer Reviews</a></li>
+            <li><a href="#newsletterForm">Newsletter &amp; Perks</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4 col-lg-3">
+          <h3 class="h6 fw-bold mb-3">Studio Support</h3>
+          <p class="small text-secondary mb-1"><i class="bi bi-envelope me-2"></i>concierge@aurelia.studio</p>
+          <p class="small text-secondary mb-3"><i class="bi bi-geo-alt me-2"></i>742 Mercer St, New York, NY</p>
+          <div class="d-flex flex-wrap gap-2 small text-secondary">
+            <span class="badge bg-body-secondary text-body-emphasis px-2 py-1"><i class="bi bi-credit-card me-1"></i>VISA</span>
+            <span class="badge bg-body-secondary text-body-emphasis px-2 py-1"><i class="bi bi-credit-card-2-front me-1"></i>Mastercard</span>
+            <span class="badge bg-body-secondary text-body-emphasis px-2 py-1"><i class="bi bi-apple me-1"></i>Apple Pay</span>
+          </div>
+        </div>
+      </div>
+      <div class="pt-4 border-top d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2 small text-secondary">
+        <span>&copy; 2026 AURELIA Studio Inc. All rights reserved.</span>
+        <div class="d-flex gap-3">
+          <span>Privacy Policy</span>
+          <span>Terms of Service</span>
+          <span>Warranty</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to Top Button -->
+  <button type="button" class="btn btn-primary-custom rounded-circle shadow-lg back-to-top d-none" id="backToTopBtn" aria-label="Back to top">
+    <i class="bi bi-arrow-up"></i>
+  </button>
+
+  <!-- ==================== SHOPPING CART OFFCANVAS ==================== -->
+  <div class="offcanvas offcanvas-end cart-offcanvas" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+    <div class="offcanvas-header border-bottom py-3">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-bag-fill text-accent"></i>
+        <h5 class="offcanvas-title fw-bold mb-0" id="cartOffcanvasLabel">Your Bag</h5>
+        <span class="badge rounded-pill bg-secondary-subtle text-body" id="cartDrawerCount">0</span>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+
+    <!-- Free Shipping Progress -->
+    <div class="px-4 py-3 border-bottom shipping-progress-box">
+      <div class="small mb-2 d-flex justify-content-between" id="freeShippingText">
+        <span>Add <strong>$150.00</strong> more for free express shipping</span>
+      </div>
+      <div class="progress" style="height: 6px;">
+        <div class="progress-bar bg-warning" role="progressbar" id="freeShippingBar" style="width: 0%" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+      </div>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-0">
+      <!-- Empty Cart -->
+      <div class="text-center my-auto p-4 d-none" id="emptyCartView">
+        <div class="empty-state-icon mx-auto mb-3"><i class="bi bi-bag"></i></div>
+        <h6 class="fw-bold">Your bag is currently empty</h6>
+        <p class="small text-secondary mb-3">Explore our signature audio, workspace, and home living objects.</p>
+        <button type="button" class="btn btn-primary-custom rounded-pill px-4" data-bs-dismiss="offcanvas">Start Shopping</button>
+      </div>
+
+      <!-- Cart Items List -->
+      <div class="flex-grow-1 overflow-auto p-4 d-grid gap-3 align-content-start" id="cartItemsContainer"></div>
+
+      <!-- Cart Footer / Summary -->
+      <div class="border-top p-4 cart-summary-footer d-none" id="cartFooter">
+        <!-- Promo Code Form -->
+        <form class="input-group input-group-sm mb-3" id="promoForm">
+          <input type="text" class="form-control rounded-start-pill ps-3" id="promoCodeInput" placeholder="Promo code (e.g. WELCOME15)" aria-label="Promo code">
+          <button class="btn btn-outline-secondary rounded-end-pill px-3" type="submit">Apply</button>
+        </form>
+        <div class="small mb-2 d-none" id="activePromoRow">
+          <span class="badge bg-success-subtle text-success rounded-pill px-2 py-1">
+            <i class="bi bi-tag-fill me-1"></i><span id="activePromoLabel"></span>
+            <button type="button" class="btn-close btn-close-sm ms-1" style="font-size: 0.55rem;" id="removePromoBtn" aria-label="Remove promo code"></button>
+          </span>
+        </div>
+
+        <div class="d-grid gap-1 small mb-3">
+          <div class="d-flex justify-content-between text-secondary">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between text-success d-none" id="cartDiscountRow">
+            <span>Discount</span>
+            <span id="cartDiscount">-$0.00</span>
+          </div>
+          <div class="d-flex justify-content-between text-secondary">
+            <span>Estimated Shipping</span>
+            <span id="cartShipping">$12.00</span>
+          </div>
+          <div class="d-flex justify-content-between fw-bold fs-6 pt-2 border-top mt-1">
+            <span>Total</span>
+            <span id="cartTotal">$0.00</span>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2">
+          <button type="button" class="btn btn-primary-custom btn-lg rounded-pill fw-semibold" id="proceedCheckoutBtn">
+            Checkout Now <i class="bi bi-lock-fill ms-1 small"></i>
+          </button>
+          <button type="button" class="btn btn-link btn-sm text-secondary text-decoration-none" id="clearCartBtn">
+            Clear Bag
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== WISHLIST OFFCANVAS ==================== -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="wishlistOffcanvas" aria-labelledby="wishlistOffcanvasLabel">
+    <div class="offcanvas-header border-bottom py-3">
+      <div class="d-flex align-items-center gap-2">
+        <i class="bi bi-heart-fill text-danger"></i>
+        <h5 class="offcanvas-title fw-bold mb-0" id="wishlistOffcanvasLabel">Saved Items</h5>
+      </div>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-4">
+      <div class="text-center py-5 d-none" id="emptyWishlistView">
+        <div class="empty-state-icon mx-auto mb-3"><i class="bi bi-heart"></i></div>
+        <h6 class="fw-bold">No saved items yet</h6>
+        <p class="small text-secondary mb-0">Tap the heart icon on any product to save it for later.</p>
+      </div>
+      <div class="d-grid gap-3" id="wishlistItemsContainer"></div>
+    </div>
+  </div>
+
+  <!-- ==================== PRODUCT QUICK VIEW MODAL ==================== -->
+  <div class="modal fade" id="quickViewModal" tabindex="-1" aria-labelledby="quickViewTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 overflow-hidden shadow-lg">
+        <div class="modal-body p-0">
+          <button type="button" class="btn-close position-absolute top-0 end-0 m-3 z-3" data-bs-dismiss="modal" aria-label="Close"></button>
+          <div class="row g-0">
+            <div class="col-md-6 quick-view-media d-flex align-items-center justify-content-center p-4">
+              <img src="" alt="" id="qvImage" class="img-fluid rounded-4">
+            </div>
+            <div class="col-md-6 p-4 p-lg-5 d-flex flex-column">
+              <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill" id="qvCategory"></span>
+                <span class="small text-success fw-semibold" id="qvStock"></span>
+              </div>
+              <h3 class="h4 fw-bold mb-2" id="qvTitle"></h3>
+              <div class="d-flex align-items-center gap-2 mb-3 small">
+                <span class="text-warning" id="qvStars"></span>
+                <span class="fw-semibold" id="qvRating"></span>
+                <span class="text-secondary" id="qvReviews"></span>
+              </div>
+              <div class="d-flex align-items-baseline gap-2 mb-3">
+                <span class="fs-3 fw-bold" id="qvPrice"></span>
+                <span class="text-secondary text-decoration-line-through small d-none" id="qvComparePrice"></span>
+              </div>
+              <p class="small text-secondary mb-4" id="qvDescription"></p>
+
+              <!-- Color Variant Selector -->
+              <div class="mb-4">
+                <div class="small fw-semibold mb-2">Finish: <span class="text-secondary fw-normal" id="qvSelectedColor"></span></div>
+                <div class="d-flex gap-2" id="qvColors"></div>
+              </div>
+
+              <!-- Key Specs -->
+              <ul class="list-unstyled small text-secondary d-grid gap-1 mb-4" id="qvSpecs"></ul>
+
+              <!-- Quantity & Add -->
+              <div class="mt-auto d-flex gap-2">
+                <div class="input-group qty-stepper" style="width: 120px;">
+                  <button class="btn btn-outline-secondary" type="button" id="qvQtyMinus" aria-label="Decrease quantity">-</button>
+                  <input type="text" class="form-control text-center fw-semibold" id="qvQtyInput" value="1" readonly aria-label="Quantity">
+                  <button class="btn btn-outline-secondary" type="button" id="qvQtyPlus" aria-label="Increase quantity">+</button>
+                </div>
+                <button type="button" class="btn btn-primary-custom flex-grow-1 rounded-pill fw-semibold" id="qvAddToCartBtn">
+                  Add to Bag
+                </button>
+                <button type="button" class="btn btn-outline-secondary rounded-circle" id="qvWishlistBtn" aria-label="Toggle wishlist" style="width: 44px; height: 44px;">
+                  <i class="bi bi-heart"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT MODAL ==================== -->
+  <div class="modal fade" id="checkoutModal" tabindex="-1" aria-labelledby="checkoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom px-4 py-3">
+          <h5 class="modal-title fw-bold" id="checkoutModalLabel">
+            <i class="bi bi-shield-lock-fill text-accent me-2"></i>Express Checkout
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body p-4">
+          <!-- Step Indicator -->
+          <div class="d-flex justify-content-between align-items-center mb-4 checkout-steps">
+            <div class="step-pill active" data-step-indicator="1"><span>1</span> Shipping</div>
+            <div class="step-line"></div>
+            <div class="step-pill" data-step-indicator="2"><span>2</span> Payment</div>
+            <div class="step-line"></div>
+            <div class="step-pill" data-step-indicator="3"><span>3</span> Confirmed</div>
+          </div>
+
+          <!-- Checkout Form -->
+          <form id="checkoutForm" class="needs-validation" novalidate>
+            <!-- Step 1: Shipping -->
+            <div id="checkoutStep1">
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="chkFirstName" class="form-label small fw-semibold">First Name</label>
+                  <input type="text" class="form-control" id="chkFirstName" required placeholder="Alex">
+                  <div class="invalid-feedback">First name is required.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="chkLastName" class="form-label small fw-semibold">Last Name</label>
+                  <input type="text" class="form-control" id="chkLastName" required placeholder="Morgan">
+                  <div class="invalid-feedback">Last name is required.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="chkEmail" class="form-label small fw-semibold">Email Address</label>
+                  <input type="email" class="form-control" id="chkEmail" required placeholder="alex@example.com">
+                  <div class="invalid-feedback">Please enter a valid email.</div>
+                </div>
+                <div class="col-md-6">
+                  <label for="chkPhone" class="form-label small fw-semibold">Phone</label>
+                  <input type="tel" class="form-control" id="chkPhone" required placeholder="+1 (555) 234-5678">
+                  <div class="invalid-feedback">Phone number is required.</div>
+                </div>
+                <div class="col-12">
+                  <label for="chkAddress" class="form-label small fw-semibold">Street Address</label>
+                  <input type="text" class="form-control" id="chkAddress" required placeholder="742 Mercer Street, Apt 4B">
+                  <div class="invalid-feedback">Shipping address is required.</div>
+                </div>
+                <div class="col-md-5">
+                  <label for="chkCity" class="form-label small fw-semibold">City</label>
+                  <input type="text" class="form-control" id="chkCity" required placeholder="New York">
+                  <div class="invalid-feedback">City is required.</div>
+                </div>
+                <div class="col-md-4">
+                  <label for="chkState" class="form-label small fw-semibold">State / Region</label>
+                  <input type="text" class="form-control" id="chkState" required placeholder="NY">
+                  <div class="invalid-feedback">State is required.</div>
+                </div>
+                <div class="col-md-3">
+                  <label for="chkZip" class="form-label small fw-semibold">ZIP Code</label>
+                  <input type="text" class="form-control" id="chkZip" required placeholder="10012">
+                  <div class="invalid-feedback">ZIP is required.</div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-end mt-4">
+                <button type="button" class="btn btn-primary-custom rounded-pill px-4 fw-semibold" id="toStep2Btn">
+                  Continue to Payment <i class="bi bi-arrow-right ms-1"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Payment & Review -->
+            <div id="checkoutStep2" class="d-none">
+              <div class="row g-4">
+                <div class="col-lg-7">
+                  <h6 class="fw-bold mb-3">Payment Method (Demo Simulation)</h6>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="chkCardName" class="form-label small fw-semibold">Name on Card</label>
+                      <input type="text" class="form-control" id="chkCardName" required placeholder="Alex Morgan">
+                      <div class="invalid-feedback">Cardholder name is required.</div>
+                    </div>
+                    <div class="col-12">
+                      <label for="chkCardNumber" class="form-label small fw-semibold">Card Number</label>
+                      <input type="text" class="form-control" id="chkCardNumber" maxlength="19" required placeholder="4242 4242 4242 4242">
+                      <div class="invalid-feedback">Enter a 16-digit card number.</div>
+                    </div>
+                    <div class="col-6">
+                      <label for="chkExpiry" class="form-label small fw-semibold">Expiry (MM/YY)</label>
+                      <input type="text" class="form-control" id="chkExpiry" maxlength="5" required placeholder="09/28">
+                      <div class="invalid-feedback">Valid expiry required.</div>
+                    </div>
+                    <div class="col-6">
+                      <label for="chkCvv" class="form-label small fw-semibold">Security Code</label>
+                      <input type="text" class="form-control" id="chkCvv" maxlength="4" required placeholder="123">
+                      <div class="invalid-feedback">CVV required.</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-lg-5">
+                  <div class="p-3 rounded-4 bg-body-secondary">
+                    <h6 class="fw-bold mb-3">Order Summary</h6>
+                    <div class="small d-grid gap-2 mb-3" id="checkoutReviewItems"></div>
+                    <div class="border-top pt-2 small d-grid gap-1">
+                      <div class="d-flex justify-content-between"><span>Subtotal</span><span id="chkSubtotal">$0.00</span></div>
+                      <div class="d-flex justify-content-between text-success d-none" id="chkDiscountRow"><span>Discount</span><span id="chkDiscount">-$0.00</span></div>
+                      <div class="d-flex justify-content-between"><span>Shipping</span><span id="chkShipping">$0.00</span></div>
+                      <div class="d-flex justify-content-between"><span>Tax (8%)</span><span id="chkTax">$0.00</span></div>
+                      <div class="d-flex justify-content-between fw-bold fs-6 border-top pt-2 mt-1"><span>Total</span><span id="chkTotal">$0.00</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex justify-content-between mt-4">
+                <button type="button" class="btn btn-outline-secondary rounded-pill px-4" id="backToStep1Btn">
+                  <i class="bi bi-arrow-left me-1"></i> Back
+                </button>
+                <button type="submit" class="btn btn-primary-custom rounded-pill px-4 fw-semibold">
+                  Place Order <i class="bi bi-check2-circle ms-1"></i>
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Step 3: Confirmation Receipt -->
+          <div id="checkoutStep3" class="text-center py-3 d-none">
+            <div class="success-check-circle mx-auto mb-3">
+              <i class="bi bi-check-lg"></i>
+            </div>
+            <h4 class="fw-bold mb-1">Order Confirmed!</h4>
+            <p class="text-secondary small mb-3">
+              Thank you for your purchase. A confirmation receipt has been saved to your Order History.
+            </p>
+            <div class="p-3 rounded-4 bg-body-secondary text-start mx-auto mb-4" style="max-width: 440px;">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-secondary">Order Reference</span>
+                <strong id="confirmedOrderId">#AUR-0000</strong>
+              </div>
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="text-secondary">Delivering To</span>
+                <strong id="confirmedCustomer">Alex Morgan</strong>
+              </div>
+              <div class="d-flex justify-content-between small">
+                <span class="text-secondary">Total Paid</span>
+                <strong class="text-accent" id="confirmedTotal">$0.00</strong>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary-custom rounded-pill px-4 fw-semibold" data-bs-dismiss="modal">
+              Continue Shopping
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ORDER HISTORY MODAL ==================== -->
+  <div class="modal fade" id="ordersModal" tabindex="-1" aria-labelledby="ordersModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-bottom px-4 py-3">
+          <h5 class="modal-title fw-bold" id="ordersModalLabel">
+            <i class="bi bi-receipt text-accent me-2"></i>Order History
+          </h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4" id="ordersModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toastContainer"></div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+
+  <!-- App Modules -->
+  <script src="js/products.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

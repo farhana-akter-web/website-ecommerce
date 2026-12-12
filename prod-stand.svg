@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <defs>
+    <linearGradient id="bg11" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8fafc"/>
+      <stop offset="100%" stop-color="#e2e8f0"/>
+    </linearGradient>
+    <linearGradient id="alu" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0"/>
+      <stop offset="50%" stop-color="#94a3b8"/>
+      <stop offset="100%" stop-color="#64748b"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="20" fill="url(#bg11)"/>
+  <ellipse cx="200" cy="336" rx="115" ry="15" fill="#0f172a" fill-opacity="0.14"/>
+  <!-- Stand base -->
+  <rect x="105" y="302" width="190" height="18" rx="9" fill="url(#alu)"/>
+  <!-- Stem -->
+  <polygon points="185,175 215,175 230,302 170,302" fill="#475569"/>
+  <!-- Top plate -->
+  <polygon points="95,120 305,155 290,210 80,175" fill="url(#alu)"/>
+  <rect x="100" y="185" width="190" height="8" rx="4" transform="rotate(9.5 195 189)" fill="#d97706"/>
+</svg>
